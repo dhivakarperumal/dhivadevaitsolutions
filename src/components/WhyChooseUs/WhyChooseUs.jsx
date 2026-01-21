@@ -7,54 +7,75 @@ import {
   FaLightbulb,
   FaTrophy
 } from 'react-icons/fa';
+import { useReasons, useStats } from '../../firebase/useFirebaseData';
 import './WhyChooseUs.css';
 
-const WhyChooseUs = () => {
-  const reasons = [
-    {
-      icon: <FaUserTie />,
-      title: 'Expert Team',
-      description: 'Our team of certified professionals brings years of experience across diverse technologies and industries.',
-      number: '01'
-    },
-    {
-      icon: <FaCogs />,
-      title: 'Tailored Solutions',
-      description: 'We don\'t believe in one-size-fits-all. Every solution is customized to meet your specific business requirements.',
-      number: '02'
-    },
-    {
-      icon: <FaShieldAlt />,
-      title: 'Quality Assurance',
-      description: 'Rigorous testing and quality control ensure that every product we deliver is reliable, secure, and bug-free.',
-      number: '03'
-    },
-    {
-      icon: <FaHeadset />,
-      title: '24/7 Support',
-      description: 'Our dedicated support team is always available to help you with any questions or issues that may arise.',
-      number: '04'
-    },
-    {
-      icon: <FaLightbulb />,
-      title: 'Innovative Approach',
-      description: 'We stay ahead of the curve with cutting-edge technologies and innovative solutions that drive results.',
-      number: '05'
-    },
-    {
-      icon: <FaTrophy />,
-      title: 'Proven Track Record',
-      description: 'With 150+ successful projects and 50+ satisfied clients, our results speak for themselves.',
-      number: '06'
-    }
-  ];
+// Icon mapping for Firebase data
+const iconMap = {
+  FaUserTie: <FaUserTie />,
+  FaCogs: <FaCogs />,
+  FaShieldAlt: <FaShieldAlt />,
+  FaHeadset: <FaHeadset />,
+  FaLightbulb: <FaLightbulb />,
+  FaTrophy: <FaTrophy />
+};
 
-  const stats = [
-    { value: '150+', label: 'Projects Completed' },
-    { value: '50+', label: 'Happy Clients' },
-    { value: '99%', label: 'Client Satisfaction' },
-    { value: '5+', label: 'Years Experience' }
-  ];
+// Fallback data
+const fallbackReasons = [
+  {
+    icon: <FaUserTie />,
+    title: 'Expert Team',
+    description: 'Our team of certified professionals brings years of experience across diverse technologies and industries.',
+    number: '01'
+  },
+  {
+    icon: <FaCogs />,
+    title: 'Tailored Solutions',
+    description: 'We don\'t believe in one-size-fits-all. Every solution is customized to meet your specific business requirements.',
+    number: '02'
+  },
+  {
+    icon: <FaShieldAlt />,
+    title: 'Quality Assurance',
+    description: 'Rigorous testing and quality control ensure that every product we deliver is reliable, secure, and bug-free.',
+    number: '03'
+  },
+  {
+    icon: <FaHeadset />,
+    title: '24/7 Support',
+    description: 'Our dedicated support team is always available to help you with any questions or issues that may arise.',
+    number: '04'
+  },
+  {
+    icon: <FaLightbulb />,
+    title: 'Innovative Approach',
+    description: 'We stay ahead of the curve with cutting-edge technologies and innovative solutions that drive results.',
+    number: '05'
+  },
+  {
+    icon: <FaTrophy />,
+    title: 'Proven Track Record',
+    description: 'With 150+ successful projects and 50+ satisfied clients, our results speak for themselves.',
+    number: '06'
+  }
+];
+
+const fallbackStats = [
+  { value: '150+', label: 'Projects Completed' },
+  { value: '50+', label: 'Happy Clients' },
+  { value: '99%', label: 'Client Satisfaction' },
+  { value: '5+', label: 'Years Experience' }
+];
+
+const WhyChooseUs = () => {
+  const { reasons: firebaseReasons } = useReasons(fallbackReasons);
+  const { stats } = useStats(fallbackStats);
+
+  // Map Firebase data to include proper icon components
+  const reasons = firebaseReasons.map(reason => ({
+    ...reason,
+    icon: reason.iconName ? (iconMap[reason.iconName] || <FaUserTie />) : reason.icon
+  }));
 
   return (
     <section className="why-choose-us section" id="why-choose-us">

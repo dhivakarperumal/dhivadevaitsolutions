@@ -1,8 +1,18 @@
 import React, { useEffect } from 'react';
 import { FaArrowRight, FaPlay, FaCode, FaMobile, FaCloud, FaRocket } from 'react-icons/fa';
+import { useStats } from '../../firebase/useFirebaseData';
 import './Hero.css';
 
+// Fallback stats data
+const fallbackStats = [
+  { value: '150+', label: 'Projects Delivered' },
+  { value: '50+', label: 'Happy Clients' },
+  { value: '5+', label: 'Years Experience' }
+];
+
 const Hero = () => {
+  const { stats } = useStats(fallbackStats);
+
   useEffect(() => {
     // Initialize AOS if available
     if (window.AOS) {
@@ -66,20 +76,15 @@ const Hero = () => {
 
           {/* Stats */}
           <div className="hero-stats">
-            <div className="stat-item">
-              <span className="stat-number">150+</span>
-              <span className="stat-label">Projects Delivered</span>
-            </div>
-            <div className="stat-divider"></div>
-            <div className="stat-item">
-              <span className="stat-number">50+</span>
-              <span className="stat-label">Happy Clients</span>
-            </div>
-            <div className="stat-divider"></div>
-            <div className="stat-item">
-              <span className="stat-number">5+</span>
-              <span className="stat-label">Years Experience</span>
-            </div>
+            {stats.map((stat, index) => (
+              <React.Fragment key={index}>
+                {index > 0 && <div className="stat-divider"></div>}
+                <div className="stat-item">
+                  <span className="stat-number">{stat.value}</span>
+                  <span className="stat-label">{stat.label}</span>
+                </div>
+              </React.Fragment>
+            ))}
           </div>
         </div>
 

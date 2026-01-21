@@ -8,13 +8,59 @@ import {
   FaEnvelope,
   FaMapMarkerAlt,
   FaArrowUp,
-  FaHeart
+  FaHeart,
+  FaCheckCircle,
+  FaSpinner
 } from 'react-icons/fa';
+import { db } from '../../firebase/config';
+import { collection, addDoc, serverTimestamp, query, where, getDocs } from 'firebase/firestore';
 import './Footer.css';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   const [logoError, setLogoError] = useState(false);
+  const [email, setEmail] = useState('');
+  const [isSubscribing, setIsSubscribing] = useState(false);
+  const [subscribeStatus, setSubscribeStatus] = useState({ type: '', message: '' });
+
+  const handleNewsletterSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubscribing(true);
+    setSubscribeStatus({ type: '', message: '' });
+
+    try {
+      // Check if email already exists
+      const q = query(collection(db, 'newsletter'), where('email', '==', email));
+      const querySnapshot = await getDocs(q);
+
+      if (!querySnapshot.empty) {
+        setSubscribeStatus({ type: 'info', message: 'You are already subscribed!' });
+        setIsSubscribing(false);
+        return;
+      }
+
+      // Add new subscriber
+      await addDoc(collection(db, 'newsletter'), {
+        email: email,
+        subscribedAt: serverTimestamp(),
+        status: 'active'
+      });
+
+      setSubscribeStatus({ type: 'success', message: 'Successfully subscribed!' });
+      setEmail('');
+
+      // Clear message after 5 seconds
+      setTimeout(() => {
+        setSubscribeStatus({ type: '', message: '' });
+      }, 5000);
+
+    } catch (error) {
+      console.error('Newsletter subscription error:', error);
+      setSubscribeStatus({ type: 'error', message: 'Failed to subscribe. Please try again.' });
+    } finally {
+      setIsSubscribing(false);
+    }
+  };
 
   const quickLinks = [
     { name: 'Home', href: 'hero' },
@@ -69,7 +115,7 @@ const Footer = () => {
                   </div>
                 ) : (
                   <img
-                    src="/images/logo.png"
+                    src="/logo.png"
                     alt="Dhiva Deva IT Solutions"
                     className="footer-logo-image"
                     onError={() => setLogoError(true)}
@@ -124,10 +170,25 @@ const Footer = () => {
             <div className="footer-column newsletter">
               <h4 className="footer-title">Stay Updated</h4>
               <p>Subscribe to our newsletter for the latest updates and insights.</p>
-              <form className="newsletter-form" onSubmit={(e) => e.preventDefault()}>
-                <input type="email" placeholder="Enter your email" required />
-                <button type="submit">Subscribe</button>
+              <form className="newsletter-form" onSubmit={handleNewsletterSubmit}>
+                <input
+                  type="email"
+                  placeholder="Enter your email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                  disabled={isSubscribing}
+                />
+                <button type="submit" disabled={isSubscribing}>
+                  {isSubscribing ? <FaSpinner className="spinner" /> : 'Subscribe'}
+                </button>
               </form>
+              {subscribeStatus.message && (
+                <div className={`subscribe-message ${subscribeStatus.type}`}>
+                  {subscribeStatus.type === 'success' && <FaCheckCircle />}
+                  {subscribeStatus.message}
+                </div>
+              )}
               <div className="footer-social">
                 <span>Follow Us:</span>
                 <div className="social-icons">

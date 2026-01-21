@@ -100,7 +100,7 @@ const About = () => {
                       </>
                     ) : (
                       <img
-                        src="/images/logo.png"
+                        src="/logo.png"
                         alt="Dhiva Deva IT Solutions"
                         className="about-logo-image"
                         onError={() => setLogoError(true)}

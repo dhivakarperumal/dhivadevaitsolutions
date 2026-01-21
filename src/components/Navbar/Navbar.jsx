@@ -49,7 +49,7 @@ const Navbar = () => {
     }
     return (
       <img
-        src="/images/logo.png"
+        src="/logo.png"
         alt="Dhiva Deva IT Solutions"
         className={className}
         onError={() => setLogoError(true)}

@@ -13,6 +13,29 @@
   margin-bottom: 60px;
 }
 
+/* Services Loading */
+.services-loading {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: var(--dark-gray);
+  gap: 15px;
+}
+
+.services-loading .spinner {
+  font-size: 2rem;
+  color: var(--primary-blue);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
 /* Service Card */
 .service-card {
   background: var(--white);

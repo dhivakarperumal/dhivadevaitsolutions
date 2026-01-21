@@ -8,12 +8,26 @@ import {
   FaDatabase,
   FaRocket,
   FaChartBar,
-  FaArrowRight
+  FaArrowRight,
+  FaSpinner
 } from 'react-icons/fa';
+import { useServices } from '../../firebase/useFirebaseData';
 import './Services.css';
 
-const Services = () => {
-  const services = [
+// Icon mapping for Firebase data
+const iconMap = {
+  FaCode: <FaCode />,
+  FaMobileAlt: <FaMobileAlt />,
+  FaCloud: <FaCloud />,
+  FaShoppingCart: <FaShoppingCart />,
+  FaPalette: <FaPalette />,
+  FaDatabase: <FaDatabase />,
+  FaRocket: <FaRocket />,
+  FaChartBar: <FaChartBar />
+};
+
+// Fallback static services data
+const fallbackServices = [
     {
       icon: <FaCode />,
       title: 'Web Development',
@@ -70,7 +84,16 @@ const Services = () => {
       features: ['BI Dashboards', 'Data Visualization', 'Predictive Analytics'],
       color: '#43e97b'
     }
-  ];
+];
+
+const Services = () => {
+  const { services: firebaseServices, loading } = useServices(fallbackServices);
+
+  // Map Firebase data to include proper icon components
+  const services = firebaseServices.map(service => ({
+    ...service,
+    icon: service.iconName ? (iconMap[service.iconName] || <FaCode />) : service.icon
+  }));
 
   return (
     <section className="services section" id="services">
@@ -87,7 +110,12 @@ const Services = () => {
         </div>
 
         <div className="services-grid">
-          {services.map((service, index) => (
+          {loading ? (
+            <div className="services-loading">
+              <FaSpinner className="spinner" />
+              <span>Loading services...</span>
+            </div>
+          ) : services.map((service, index) => (
             <div
               className="service-card"
               key={index}
