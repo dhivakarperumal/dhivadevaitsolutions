@@ -63,13 +63,13 @@ const Navbar = () => {
       <div className="top-bar">
         <div className="container top-bar-content">
           <div className="top-bar-left">
-            <a href="tel:+919876543210" className="top-bar-item">
+            <a href="tel:+918940450960" className="top-bar-item">
               <FaPhone />
-              <span>+91 98765 43210</span>
+              <span>+91 89404 50960</span>
             </a>
-            <a href="mailto:info@dhivadevait.com" className="top-bar-item">
+            <a href="mailto:dhivadeva82@gmail.com" className="top-bar-item">
               <FaEnvelope />
-              <span>info@dhivadevait.com</span>
+              <span>dhivadeva82@gmail.com</span>
             </a>
           </div>
           <div className="top-bar-center">
@@ -160,11 +160,11 @@ const Navbar = () => {
         </button>
 
         <div className="mobile-contact-info">
-          <a href="tel:+919876543210">
-            <FaPhone /> +91 98765 43210
+          <a href="tel:+918940450960">
+            <FaPhone /> +91 89404 50960
           </a>
-          <a href="mailto:info@dhivadevait.com">
-            <FaEnvelope /> info@dhivadevait.com
+          <a href="mailto:dhivadeva82@gmail.com">
+            <FaEnvelope /> dhivadeva82@gmail.com
           </a>
         </div>
       </div>

@@ -127,17 +127,17 @@ const Footer = () => {
                 tailored to meet the evolving needs of modern businesses.
               </p>
               <div className="footer-contact-info">
-                <a href="tel:+919876543210" className="contact-item">
+                <a href="tel:+918940450960" className="contact-item">
                   <FaPhone />
-                  <span>+91 98765 43210</span>
+                  <span>+91 89404 50960</span>
                 </a>
-                <a href="mailto:info@dhivadevait.com" className="contact-item">
+                <a href="mailto:dhivadeva82@gmail.com" className="contact-item">
                   <FaEnvelope />
-                  <span>info@dhivadevait.com</span>
+                  <span>dhivadeva82@gmail.com</span>
                 </a>
                 <div className="contact-item">
                   <FaMapMarkerAlt />
-                  <span>Chennai, Tamil Nadu</span>
+                  <span>Ambur, Tirupattur - 635802</span>
                 </div>
               </div>
             </div>

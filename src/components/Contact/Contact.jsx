@@ -31,19 +31,19 @@ const Contact = () => {
     {
       icon: <FaPhone />,
       title: 'Call Us',
-      details: ['+91 98765 43210', '+91 12345 67890'],
-      link: 'tel:+919876543210'
+      details: ['+91 89404 50960'],
+      link: 'tel:+918940450960'
     },
     {
       icon: <FaEnvelope />,
       title: 'Email Us',
-      details: ['info@dhivadevait.com', 'support@dhivadevait.com'],
-      link: 'mailto:info@dhivadevait.com'
+      details: ['dhivadeva82@gmail.com'],
+      link: 'mailto:dhivadeva82@gmail.com'
     },
     {
       icon: <FaMapMarkerAlt />,
       title: 'Visit Us',
-      details: ['123 Tech Park, IT Hub', 'Chennai, Tamil Nadu 600001'],
+      details: ['122 Sollaikolaimedu, Nayakaneri Post', 'Ambur Tk, Tirupattur - 635802'],
       link: '#'
     },
     {
@@ -208,7 +208,7 @@ const Contact = () => {
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="+91 98765 43210"
+                      placeholder="+91 89404 50960"
                     />
                   </div>
                   <div className="form-group">
